@@ -1,0 +1,27 @@
+<div class="container">
+  <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>All Posts</h1>
+  </header>
+
+  <% if @posts.any? %>
+    <div class="posts-list">
+      <% @posts.each do |post| %>
+        <article id="<%= dom_id(post) %>" style="border-bottom: 1px solid #eee; padding: 1.5rem 0;">
+          <h2><%= link_to post.title, post_path(post), style: "text-decoration: none; color: #333;" %></h2>
+          <p style="color: #666; font-size: 0.9rem;">
+            Published on <%= post.created_at.strftime("%B %d, %Y") %>
+          </p>
+          <div class="post-summary" style="margin: 1rem 0;">
+            <%= truncate(post.body, length: 150, separator: ' ') %>
+          </div>
+          <%= link_to 'Read More ', post, style: "font-weight: bold;" %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="no-posts" style="text-align: center; padding: 3rem; background: #f9f9f9; border-radius: 5px;">
+      <p>No posts available yet. Be the first to share something!</p>
+      <%= link_to 'Write a Post', new_post_path %>
+    </div>
+  <% end %>
+</div>
