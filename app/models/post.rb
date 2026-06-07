@@ -4,3 +4,4 @@ class Post < ApplicationRecord
   has_many :post_editors, dependent: :destroy
   has_many :editors, through: :post_editors, source: :editor
 end
+ 
